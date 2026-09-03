@@ -4,10 +4,10 @@ class Database {
     private $pdo;
 
     private function __construct() {
-        $host = 'localhost';
-        $dbname = 'gradepulse';
-        $username = 'root';
-        $password = '';
+        $host = 'sql103.infinityfree.com';
+	$dbname = 'if0_42815843_gradepulse';
+	$username = 'if0_42815843';
+	$password = 'R8ww6eSp3dQWoCg';
 
         try {
             $this->pdo = new PDO(
