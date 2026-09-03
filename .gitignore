@@ -1,0 +1,9 @@
+# Ignore sensitive database configuration
+config/database.php
+
+# Operating System & IDE files
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/

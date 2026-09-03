@@ -4,10 +4,11 @@ class Database {
     private $pdo;
 
     private function __construct() {
-        $host = 'sql103.infinityfree.com';
-	$dbname = 'if0_42815843_gradepulse';
-	$username = 'if0_42815843';
-	$password = 'R8ww6eSp3dQWoCg';
+        // Replace with your database credentials
+        $host = 'YOUR_DB_HOST';       // e.g. localhost or sqlXXX.infinityfree.com
+        $dbname = 'YOUR_DB_NAME';     // e.g. gradepulse or if0_XXXXX_gradepulse
+        $username = 'YOUR_DB_USER';   // e.g. root or if0_XXXXX
+        $password = 'YOUR_DB_PASS';   // e.g. empty or your hosting password
 
         try {
             $this->pdo = new PDO(
@@ -26,7 +27,7 @@ class Database {
                 http_response_code(500);
                 echo json_encode(['success' => false, 'error' => 'Database connection failed']);
             } else {
-                echo '<div style="text-align:center;padding:60px;font-family:Inter,sans-serif;"><h2>Database Error</h2><p>Could not connect to MySQL. Make sure XAMPP MySQL is running and the <code>gradepulse</code> database exists.</p><p>Run <code>config/setup.sql</code> to create the database.</p></div>';
+                echo '<div style="text-align:center;padding:60px;font-family:Inter,sans-serif;"><h2>Database Error</h2><p>Could not connect to MySQL. Please check your database credentials in <code>config/database.php</code>.</p></div>';
             }
             exit;
         }
