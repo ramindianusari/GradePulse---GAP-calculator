@@ -8,8 +8,13 @@ include 'includes/header.php';
         <div class="page-header">
             <span class="badge badge-purple"><i class="fas fa-circle" style="font-size: 6px; vertical-align: middle; margin-right: 6px;"></i>Real-time GPA Tracker</span>
             <h1 class="page-title">GPA Calculator</h1>
-            <p class="page-desc">Easily calculate your semester or cumulative grade point average. Add your courses, specify the credits, and select the grade to see your GPA update instantly.</p>
+            <p class="page-desc">Easily calculate your semester or cumulative grade point average. Add your courses, specify the credits and select the grade to see your GPA update instantly.</p>
         </div>
+
+        <section class="gpa-summary-banner" aria-live="polite">
+            <div class="primary-gpa-summary"><span class="fgpa-label">CUMULATIVE GPA</span><strong id="topCumulativeGpa">0.00</strong></div>
+            <div class="secondary-gpa-summary"><span class="fgpa-label">FINAL GPA (FGPA)</span><strong id="fgpaValue">0.00</strong></div>
+        </section>
 
         <div class="courses-card">
             <!-- Semester Tabs Section -->
@@ -32,6 +37,10 @@ include 'includes/header.php';
                     <p class="courses-subtitle">Enter your subjects below</p>
                 </div>
                 <div class="semester-actions">
+                    <label class="year-picker-label" for="semesterYear">YEAR</label>
+                    <select id="semesterYear" class="semester-year-select" aria-label="Academic year">
+                        <option value="1">Year 1</option><option value="2">Year 2</option><option value="3">Year 3</option><option value="4">Year 4</option>
+                    </select>
                     <button class="btn-icon" id="renameSemesterBtn" title="Rename semester">
                         <i class="fas fa-pen"></i>
                     </button>

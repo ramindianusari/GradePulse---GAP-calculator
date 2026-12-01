@@ -20,6 +20,7 @@ let activeSemesterId = null;
 let courses = [];
 let cumulativeGpa = 0;
 let totalAllCredits = 0;
+let fgpa = 0;
 let debounceTimers = {};
 
 async function api(endpoint, data) {
@@ -47,6 +48,9 @@ async function loadSemesters() {
     semesters = data.semesters || [];
     cumulativeGpa = data.cumulative_gpa || 0;
     totalAllCredits = data.total_credits || 0;
+    fgpa = Number(data.fgpa || 0);
+    const fgpaEl = document.getElementById('fgpaValue');
+    if (fgpaEl) fgpaEl.textContent = fgpa.toFixed(2);
     
     renderSemesterTabs();
     renderAllSemestersTable();
@@ -90,6 +94,8 @@ function renderSemesterTabs() {
     
     const elCum = document.getElementById('cumulativeGpa');
     if (elCum) elCum.textContent = cumulativeGpa.toFixed(2);
+    const topCum = document.getElementById('topCumulativeGpa');
+    if (topCum) topCum.textContent = cumulativeGpa.toFixed(2);
     const elCredits = document.getElementById('allCredits');
     if (elCredits) elCredits.textContent = `${Math.round(totalAllCredits)} Credits`;
 }
@@ -156,6 +162,8 @@ async function loadCourses() {
     
     const semester = semesters.find(s => s.id === activeSemesterId);
     if (semester) {
+        const yearSelect = document.getElementById('semesterYear');
+        if (yearSelect) yearSelect.value = semester.academic_year || 1;
         const titleEl = document.getElementById('activeSemesterTitle');
         if (titleEl) titleEl.textContent = `${semester.name} Courses`;
         const sumName = document.getElementById('summarySemName');
@@ -361,7 +369,12 @@ async function updateCourse(courseId, field, value) {
                 if (semData && semData.success) {
                     semesters = semData.semesters || [];
                     cumulativeGpa = semData.cumulative_gpa || 0;
+                    const topCum = document.getElementById('topCumulativeGpa');
+                    if (topCum) topCum.textContent = Number(cumulativeGpa).toFixed(2);
                     totalAllCredits = semData.total_credits || 0;
+                    fgpa = Number(semData.fgpa || 0);
+                    const fgpaEl = document.getElementById('fgpaValue');
+                    if (fgpaEl) fgpaEl.textContent = fgpa.toFixed(2);
                     renderSemesterTabs();
                     renderAllSemestersTable();
                 }
@@ -369,6 +382,12 @@ async function updateCourse(courseId, field, value) {
         }
         delete debounceTimers[debounceKey];
     }, delay);
+}
+
+async function updateSemesterYear(year) {
+    if (!activeSemesterId) return;
+    const result = await api('semesters.php', { action: 'set_year', id: activeSemesterId, academic_year: Number(year) });
+    if (result && result.success) await loadSemesters();
 }
 
 function calculateGPA() {
@@ -530,6 +549,8 @@ function setupEventListeners() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+    const yearSelect = document.getElementById('semesterYear');
+    if (yearSelect) yearSelect.addEventListener('change', event => updateSemesterYear(event.target.value));
     renderConversionTable();
     loadSemesters();
     setupEventListeners();
